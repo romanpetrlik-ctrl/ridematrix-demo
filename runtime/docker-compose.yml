@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ridematrix-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ridematrix
+      POSTGRES_USER: ${POSTGRES_USER:-ridematrix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - ridematrix_runtime
+
+  # Captures all outgoing mail. Nothing is delivered outside the VPS.
+  # SMTP (1025) and the web UI (8025) are reachable only inside the network;
+  # the UI is published through the reverse proxy with basic auth.
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: ridematrix-mailpit
+    restart: unless-stopped
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      MP_MAX_MESSAGES: ${MAILPIT_MAX_MESSAGES:-500}
+    networks:
+      - ridematrix_runtime
+
+  api:
+    build:
+      context: ${RIDEMATRIX_API_PATH:-/opt/ridematrix/ridematrix-api}
+      dockerfile: ${DEMO_RUNTIME_PATH:-/opt/ridematrix/ridematrix-demo}/runtime/docker/api.Dockerfile
+    image: ridematrix-api:demo
+    container_name: ridematrix-api
+    restart: unless-stopped
+    env_file:
+      - ${API_ENV_FILE:-./env/api.env}
+    depends_on:
+      - postgres
+      - mailpit
+    networks:
+      - ridematrix_runtime
+
+  web:
+    build:
+      context: ${RIDEMATRIX_WEB_PATH:-/opt/ridematrix/ridematrix-web}
+      dockerfile: ${DEMO_RUNTIME_PATH:-/opt/ridematrix/ridematrix-demo}/runtime/docker/web.Dockerfile
+    image: ridematrix-web:demo
+    container_name: ridematrix-web
+    restart: unless-stopped
+    env_file:
+      - ${WEB_ENV_FILE:-./env/web.env}
+    depends_on:
+      - api
+    networks:
+      - ridematrix_runtime
+
+volumes:
+  pgdata:
+
+networks:
+  ridematrix_runtime:
+    name: ridematrix_runtime

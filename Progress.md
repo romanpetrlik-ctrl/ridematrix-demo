@@ -14,8 +14,11 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` not started.
 ## Phase 1 – Demo VPS infrastructure
 
 - [ ] Choose demo domain and reverse proxy (Nginx Proxy Manager, Let's Encrypt)
-- [ ] Demo compose stack: PostgreSQL, API, web, Mailpit
-- [ ] Mailpit service on internal network `ridematrix_runtime`; SMTP only internal; web UI behind reverse proxy with basic auth
+- [x] Demo compose stack: PostgreSQL, API, web, Mailpit (`runtime/docker-compose.yml`, PR #3)
+- [x] Mailpit service on internal network `ridematrix_runtime`; SMTP not published; UI port 8025 internal only (basic auth at reverse proxy still to do)
+- [ ] Runtime verified end-to-end on a Docker host (compose plugin missing in dev sandbox; only YAML parsed so far)
+- [ ] Reverse proxy: `demo.ridematrix.uk` on NPM, Mailpit UI on its own subdomain with basic auth
+- [ ] Web/API env wiring verified against migrations (DB schema on a clean Postgres)
 - [ ] "Mailbox" link in the demo banner in the web app
 - [ ] Non-persistent Mailpit storage (cleared on reinstall)
 
@@ -39,4 +42,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` not started.
 
 ## Log
 
-- 2026-12-14: Project initialised; README and Progress created.
+- 2026-12-14: Project initialised; README and Progress created (PR #2).
+- 2026-12-14: Decided demo-specific deployment files live in this repo; `RideMatrix-VPS` is read-only reference for `step:fail2ban` and `step:docker`.
+- 2026-12-14: Demo domain `demo.ridematrix.uk`. VPS not yet purchased.
+- 2026-12-14: Demo compose stack and env examples added (PR #3).
