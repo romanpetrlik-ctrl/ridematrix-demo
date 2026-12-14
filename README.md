@@ -28,7 +28,7 @@ Deployment scripts and runtime layout are based on `RideMatrix-VPS`.
 
 ## Reset
 
-A full reinstall runs every 24 hours (planned: systemd timer at 03:00 UTC). It stops the stack, removes volumes, recreates the database, and starts again. The reset refuses to run unless `DEPLOYMENT_MODE=demo` and `NODE_ENV` is not `production`.
+A full reinstall runs every 24 hours at 03:00 UTC (systemd timer `runtime/systemd/ridematrix-demo-reset.timer`). `runtime/scripts/reset-demo.sh` stops the stack, removes volumes (database, mail), starts it again, and reseeds. It refuses to run unless `runtime/.env` sets `DEPLOYMENT_MODE=demo` and the API database points to `ridematrix-postgres`.
 
 ## Documentation
 
