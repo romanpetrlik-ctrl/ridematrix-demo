@@ -24,9 +24,9 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` not started.
 
 ## Phase 2 – Demo lifecycle
 
-- [ ] Full reinstall script (stop, drop volumes, recreate DB, start) for `DEPLOYMENT_MODE=demo`
-- [ ] Safety guard: refuse reset when `NODE_ENV=production` or `DEPLOYMENT_MODE` is not `demo`
-- [ ] systemd timer for daily reset at 03:00 UTC
+- [x] Reset script `runtime/scripts/reset-demo.sh` with guard (`DEPLOYMENT_MODE=demo`, DB host check); blind-tested with stub docker and shellcheck (PR #5)
+- [x] systemd service and timer (`runtime/systemd/`, 03:00 UTC)
+- [ ] Timer verified on a real VPS (`systemctl list-timers`, manual `systemctl start`)
 - [ ] Demo seed data only, `source = 'demo'`, no production data
 
 ## Phase 3 – Trial and licence (out of demo scope, design only)

@@ -1,0 +1,10 @@
+[Unit]
+Description=RideMatrix demo: full reinstall and reseed
+Wants=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ridematrix/ridematrix-demo/runtime
+ExecStart=/opt/ridematrix/ridematrix-demo/runtime/scripts/reset-demo.sh
+TimeoutStartSec=30min
